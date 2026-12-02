@@ -14,10 +14,12 @@ export default function App() {
   const [toastVisible, setToastVisible] = useState(false);
 
   return (
-    <>
+    // Added a flex column layout to the whole app
+    <div style={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>
       <Navbar />
-      {/* Removed className="app-main" so the hero can go edge-to-edge */}
-      <main>
+      
+      {/* This div will grow to fill the screen, pushing the footer down */}
+      <div style={{ flex: 1 }}>
         <Routes>
           <Route path="/" element={<Home showToast={() => setToastVisible(true)} />} />
           <Route path="/menu" element={<Menu showToast={() => setToastVisible(true)} />} />
@@ -25,15 +27,16 @@ export default function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/checkout" element={<Checkout />} />
         </Routes>
-      </main>
+      </div>
+
       <Footer />
       <CartDrawer />
-
-      <Toast
-        message="Added to cart!"
-        isVisible={toastVisible}
-        onClose={() => setToastVisible(false)}
+      
+      <Toast 
+        message="Added to cart!" 
+        isVisible={toastVisible} 
+        onClose={() => setToastVisible(false)} 
       />
-    </>
+    </div>
   );
 }
