@@ -1,0 +1,79 @@
+.dish-card {
+    background: #fff;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.dish-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(43, 38, 34, 0.12);
+}
+
+.dish-image {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.dish-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.dish-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+    gap: 10px;
+}
+
+.dish-header h3 {
+    font-size: 1.15rem;
+    margin: 0;
+    line-height: 1.3;
+}
+
+.dish-price {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--terracotta);
+    font-size: 1.1rem;
+    white-space: nowrap;
+}
+
+.dish-content p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Add this to the bottom of DishCard.css */
+.btn-add-cart {
+    margin-top: auto;
+    /* Pushes the button to the bottom */
+    padding-top: 16px;
+    background: none;
+    border: none;
+    color: var(--terracotta);
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: color 0.15s ease;
+}
+
+.btn-add-cart:hover {
+    color: var(--terracotta-dark);
+    text-decoration: underline;
+}
